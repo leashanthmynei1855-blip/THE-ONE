@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LESHANTH WORLD</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+        }
+
+        /* WELCOME PAGE */
+
+        #welcome {
+            height: 100vh;
+            width: 100%;
+            background: linear-gradient(135deg, #061b55, #0875e1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        #welcome h1 {
+            font-size: 55px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+        }
+
+        #welcome p {
+            font-size: 18px;
+            margin-bottom: 35px;
+            color: #dbeafe;
+        }
+
+        .skip-btn {
+            padding: 14px 45px;
+            background: white;
+            color: #0754bd;
+            border: none;
+            border-radius: 30px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .skip-btn:hover {
+            background: #dbeafe;
+            transform: scale(1.05);
+        }
+
+        /* APPLICATION PAGE */
+
+        #application {
+            display: none;
+            min-height: 100vh;
+            padding: 35px 15px;
+        }
+
+        .header {
+            background: #073b91;
+            color: white;
+            padding: 22px;
+            text-align: center;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .form-container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px #0002;
+            overflow: hidden;
+        }
+
+        .form-content {
+            padding: 30px;
+        }
+
+        .section-title {
+            color: #0754bd;
+            margin: 20px 0 15px;
+            border-bottom: 2px solid #dbeafe;
+            padding-bottom: 8px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #334155;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #2563eb;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: #0754bd;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .submit-btn:hover {
+            background: #063b85;
+        }
+
+        #success {
+            text-align: center;
+            color: green;
+            margin-top: 15px;
+        }
+
+        @media(max-width: 600px) {
+            #welcome h1 {
+                font-size: 32px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .form-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- FIRST PAGE -->
+
+    <section id="welcome">
+
+        <h1>LESHANTH WORLD</h1>
+
+        <p>Welcome to Your Future. Start Your Journey With Us.</p>
+
+        <button class="skip-btn" onclick="openApplication()">
+            SKIP →
+        </button>
+
+    </section>
+
+
+    <!-- SECOND PAGE -->
+
+    <section id="application">
+
+        <div class="form-container">
+
+            <div class="header">
+                <h1>LESHANTH WORLD</h1>
+                <p>Official Student Application Portal</p>
+            </div>
+
+            <div class="form-content">
+
+                <h2>Application Form</h2>
+                <p>Please fill in your details carefully.</p>
+
+                <form id="myForm">
+
+                    <h3 class="section-title">Personal Information</h3>
+
+                    <div class="form-row">
+
+                        <div class="field">
+                            <label>Full Name</label>
+                            <input type="text" placeholder="Enter full name" required>
+                        </div>
+
+                        <div class="field">
+                            <label>Email Address</label>
+                            <input type="email" placeholder="Enter email" required>
+                        </div>
+
+                        <div class="field">
+                            <label>Phone Number</label>
+                            <input type="tel" pattern="[0-9]{10}"
+                                   placeholder="10 digit number" required>
+                        </div>
+
+                        <div class="field">
+                            <label>Date of Birth</label>
+                            <input type="date" required>
+                        </div>
+
+                        <div class="field">
+                            <label>Gender</label>
+                            <select required>
+                                <option value="">Select Gender</option>
+                                <option>Male</option>
+                                <option>Female</option>
+                                <option>Other</option>
+                                <option>Prefer not to say</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label>City</label>
+                            <input type="text" placeholder="Enter your city" required>
+                        </div>
+
+                    </div>
+
+                    <h3 class="section-title">Educational Information</h3>
+
+                    <div class="form-row">
+
+                        <div class="field">
+                            <label>College / Institution</label>
+                            <input type="text" placeholder="College name" required>
+                        </div>
+
+                        <div class="field">
+                            <label>Qualification</label>
+                            <select required>
+                                <option value="">Select Qualification</option>
+                                <option>Intermediate</option>
+                                <option>Diploma</option>
+                                <option>B.Tech</option>
+                                <option>Degree</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label>Branch</label>
+                            <input type="text" placeholder="Enter your branch" required>
+                        </div>
+
+                        <div class="field">
+                            <label>Year of Study</label>
+                            <select required>
+                                <option value="">Select Year</option>
+                                <option>1st Year</option>
+                                <option>2nd Year</option>
+                                <option>3rd Year</option>
+                                <option>4th Year</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <h3 class="section-title">Application Details</h3>
+
+                    <div class="field">
+                        <label>Select Interested Course</label>
+                        <select required>
+                            <option value="">Choose Course</option>
+                            <option>Web Development</option>
+                            <option>Python Programming</option>
+                            <option>Java Programming</option>
+                            <option>Data Structures</option>
+                            <option>Artificial Intelligence</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Why are you applying?</label>
+                        <textarea rows="4"
+                        placeholder="Tell us about your interest..."
+                        required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        SUBMIT APPLICATION
+                    </button>
+
+                    <p id="success"></p>
+
+                </form>
+
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        function openApplication() {
+
+            document.getElementById("welcome").style.display = "none";
+
+            document.getElementById("application").style.display = "block";
+
+            window.scrollTo(0, 0);
+        }
+
+        document.getElementById("myForm").addEventListener("submit",
+        function(event) {
+
+            event.preventDefault();
+
+            document.getElementById("success").innerText =
+            "Your application has been submitted successfully!";
+
+            this.reset();
+
+        });
+
+    </script>
+
+</body>
+</html>
