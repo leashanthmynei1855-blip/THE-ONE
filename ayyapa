@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LESHANTH WORLD</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+/* FIRST PAGE */
+
+#welcome {
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #001b55, #087bff);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+    text-align: center;
+    color: white;
+}
+
+.welcome-content {
+    width: 100%;
+    padding: 20px;
+}
+
+.welcome-content h1 {
+    font-size: clamp(35px, 7vw, 75px);
+    font-weight: 900;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+.welcome-content p {
+    font-size: 19px;
+    margin-bottom: 35px;
+}
+
+.skip-button {
+    padding: 16px 55px;
+    font-size: 18px;
+    font-weight: bold;
+
+    color: #0046a8;
+    background: white;
+
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.skip-button:hover {
+    background: #dbeafe;
+}
+
+/* SECOND PAGE */
+
+#application {
+    display: none;
+    min-height: 100vh;
+    background: #eef3fa;
+    padding: 35px 15px;
+}
+
+.form-container {
+    max-width: 800px;
+    margin: auto;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 25px #0002;
+}
+
+.form-header {
+    background: #0646a8;
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+
+.form-body {
+    padding: 30px;
+}
+
+h2 {
+    color: #0646a8;
+    margin-bottom: 10px;
+}
+
+.section {
+    margin-top: 30px;
+    margin-bottom: 18px;
+    color: #0646a8;
+    border-bottom: 2px solid #dbeafe;
+    padding-bottom: 10px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #334155;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+.submit-button {
+    width: 100%;
+    padding: 16px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 6px;
+    background: #0646a8;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.submit-button:hover {
+    background: #002f76;
+}
+
+#message {
+    color: green;
+    text-align: center;
+    margin-top: 15px;
+}
+
+@media(max-width: 600px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full {
+        grid-column: auto;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME SCREEN -->
+
+<div id="welcome">
+
+    <div class="welcome-content">
+
+        <h1>LESHANTH WORLD</h1>
+
+        <p>WELCOME TO OUR OFFICIAL APPLICATION PORTAL</p>
+
+        <button class="skip-button" id="skipButton">
+            SKIP →
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- APPLICATION SCREEN -->
+
+<div id="application">
+
+    <div class="form-container">
+
+        <div class="form-header">
+            <h1>LESHANTH WORLD</h1>
+            <p>Official Application Portal</p>
+        </div>
+
+        <div class="form-body">
+
+            <h2>Student Application Form</h2>
+            <p>Please enter your information below.</p>
+
+            <form id="applicationForm">
+
+                <h3 class="section">Personal Details</h3>
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="Enter full name" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Email</label>
+                        <input type="email" placeholder="Enter email" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Mobile Number</label>
+                        <input type="tel" pattern="[0-9]{10}"
+                        placeholder="10 digit mobile number" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Date of Birth</label>
+                        <input type="date" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Gender</label>
+                        <select required>
+                            <option value="">Select Gender</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>City</label>
+                        <input type="text" placeholder="Enter city" required>
+                    </div>
+
+                </div>
+
+                <h3 class="section">Education Details</h3>
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label>College Name</label>
+                        <input type="text" placeholder="College name" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Qualification</label>
+                        <select required>
+                            <option value="">Select qualification</option>
+                            <option>Intermediate</option>
+                            <option>Diploma</option>
+                            <option>B.Tech</option>
+                            <option>Degree</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Branch</label>
+                        <input type="text" placeholder="Enter branch" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Year of Study</label>
+                        <select required>
+                            <option value="">Select year</option>
+                            <option>1st Year</option>
+                            <option>2nd Year</option>
+                            <option>3rd Year</option>
+                            <option>4th Year</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <h3 class="section">Application Details</h3>
+
+                <div class="form-grid">
+
+                    <div class="field full">
+                        <label>Select Course</label>
+                        <select required>
+                            <option value="">Choose course</option>
+                            <option>Web Development</option>
+                            <option>Java Programming</option>
+                            <option>Python Programming</option>
+                            <option>Artificial Intelligence</option>
+                        </select>
+                    </div>
+
+                    <div class="field full">
+                        <label>Why do you want to apply?</label>
+                        <textarea rows="4"
+                        placeholder="Write your reason..." required></textarea>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="submit-button">
+                    SUBMIT APPLICATION
+                </button>
+
+                <p id="message"></p>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+
+<script>
+
+// WORKING SKIP BUTTON
+
+document.getElementById("skipButton").addEventListener("click", function() {
+
+    document.getElementById("welcome").style.display = "none";
+
+    document.getElementById("application").style.display = "block";
+
+    window.scrollTo(0, 0);
+
+});
+
+
+// FORM SUBMISSION
+
+document.getElementById("applicationForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    document.getElementById("message").innerText =
+    "Application submitted successfully!";
+
+    this.reset();
+
+});
+
+</script>
+
+</body>
+</html>
